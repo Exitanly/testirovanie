@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Молоко",
+    "price": 59.9,
+    "quantity": 10,
+    "category": "Еда"
+  },
+  {
+    "id": 2,
+    "name": "Хлеб",
+    "price": 40,
+    "quantity": 5
+  },
+  {
+    "id": 3,
+    "name": "Чай"
+  },
+  {
+    "id": 4,
+    "name": "Кофе",
+    "price": "abc",
+    "quantity": 1
+  },
+  {
+    "id": 5,
+    "name": "Сахар",
+    "price": 45,
+    "quantity": 2.5
+  },
+  "не объект"
+]

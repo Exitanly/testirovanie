@@ -1,0 +1,100 @@
+openapi: 3.0.3
+info:
+  title: Notes API (учебный)
+  version: 1.0.0
+  description: Спецификация учебного REST API заметок. Открыть можно в https://editor.swagger.io
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /notes:
+    get:
+      summary: Список заметок
+      responses:
+        "200":
+          description: Массив заметок по возрастанию id
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Note" }
+    post:
+      summary: Создать заметку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NoteInput" }
+      responses:
+        "201":
+          description: Заметка создана
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+  /notes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+    get:
+      summary: Получить заметку
+      responses:
+        "200":
+          description: Заметка
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      summary: Заменить заметку (title и text)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NoteInput" }
+      responses:
+        "200":
+          description: Заметка обновлена
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      summary: Удалить заметку
+      responses:
+        "204": { description: Удалена, тело ответа пустое }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  schemas:
+    NoteInput:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 100, description: Не пустой и не из одних пробелов }
+        text: { type: string, default: "" }
+    Note:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        text: { type: string }
+        created_at: { type: string, format: date-time }
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+  responses:
+    BadRequest:
+      description: Ошибка запроса или валидации
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Заметка не найдена
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }

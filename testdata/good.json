@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "name": "Молоко",
+    "price": 59.9,
+    "quantity": 10,
+    "category": "Еда"
+  },
+  {
+    "id": 2,
+    "name": "Хлеб",
+    "price": 40,
+    "quantity": 5
+  }
+]
