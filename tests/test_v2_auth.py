@@ -127,7 +127,7 @@ class AuthTests(unittest.TestCase):
     def test_each_user_receives_a_distinct_salt(self):
         with mock.patch(
             "src.v2_auth.auth_service.os.urandom",
-            side_effect=[b"\\x01" * 8, b"\\x02" * 8],
+            side_effect=[b"1" * 8, b"2" * 8],
         ):
             self.service.register("john_doe", "Secret123")
             self.service.register("jane_doe", "Secret123")
